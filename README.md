@@ -12,6 +12,10 @@ Because the protocol’s escrow contract and ERC-3009 token collector are not de
 
 Running `npm run setup` provisions the operator and merchant wallets, deploys pinned versions of the required contracts, and writes the resulting wallet and contract addresses to the local environment.
 
+<a href="https://studio.arc.io/app?prompt=Clone%20the%20GitHub%20repo%20https%3A%2F%2Fgithub.com%2Fcirclefin%2Farc-ecommerce-payments%20and%20help%20me%20run%20it%20locally%2C%20then%20walk%20me%20through%20how%20it%20works.">
+  <img src="public/try-it-on-arc-studio.png" alt="Try it on Arc Studio" width="183" height="38">
+</a>
+
 ## Table of Contents
 
 - [Prerequisites](#prerequisites)
