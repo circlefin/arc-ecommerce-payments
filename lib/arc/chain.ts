@@ -18,21 +18,19 @@
 
 import { arcTestnet } from "viem/chains";
 
-/**
- * Arc Testnet network constants.
- *
- * Arc uses USDC as its native gas token (18 decimals for native gas, 6 for the
- * ERC-20). The `arcTestnet` chain ships with viem, so no custom `defineChain`
- * is needed - we only re-export it plus the handful of constants the UI and
- * operator service reference directly.
- */
-export const ARC_TESTNET = arcTestnet;
+export const ARC_RPC_URL =
+  process.env.NEXT_PUBLIC_ARC_RPC_URL?.trim() || "https://rpc.testnet.arc.io";
+
+// Use the same endpoint for wallet network metadata and explicit transports.
+export const ARC_TESTNET = {
+  ...arcTestnet,
+  rpcUrls: {
+    default: { http: [ARC_RPC_URL], webSocket: ["wss://rpc.testnet.arc.io"] },
+  },
+} as const;
 
 /** Chain ID 5042002 (hex 0x4CEF52). Verify the wallet is on this before any tx. */
-export const ARC_CHAIN_ID = arcTestnet.id;
-
-export const ARC_RPC_URL =
-  process.env.NEXT_PUBLIC_ARC_RPC_URL ?? "https://rpc.testnet.arc.network";
+export const ARC_CHAIN_ID = ARC_TESTNET.id;
 
 export const ARC_EXPLORER_URL = "https://testnet.arcscan.app";
 
