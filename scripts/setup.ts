@@ -39,7 +39,7 @@ import { randomUUID } from "node:crypto";
 import { initiateSmartContractPlatformClient } from "@circle-fin/smart-contract-platform";
 import { initiateDeveloperControlledWalletsClient } from "@circle-fin/developer-controlled-wallets";
 import { createPublicClient, encodeFunctionData, erc20Abi, http, formatEther, maxUint256, parseEther, type Address } from "viem";
-import { arcTestnet } from "viem/chains";
+import { ARC_TESTNET, ARC_RPC_URL } from "../lib/arc/chain";
 import escrow from "../contracts/artifacts/AuthCaptureEscrow.json";
 import collector from "../contracts/artifacts/ERC3009PaymentCollector.json";
 import refundCollector from "../contracts/artifacts/OperatorRefundCollector.json";
@@ -92,8 +92,8 @@ const entitySecret = env("CIRCLE_ENTITY_SECRET");
 const scp = initiateSmartContractPlatformClient({ apiKey, entitySecret });
 const wallets = initiateDeveloperControlledWalletsClient({ apiKey, entitySecret });
 const rpc = createPublicClient({
-  chain: arcTestnet,
-  transport: http(process.env.NEXT_PUBLIC_ARC_RPC_URL),
+  chain: ARC_TESTNET,
+  transport: http(ARC_RPC_URL),
 });
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
